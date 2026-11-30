@@ -3,6 +3,7 @@ title: "Nightmare-Eclipse Series: RoguePlanet - Because Even Antivirus Has Race 
 date: 2026-07-16
 categories: [Exploit Dev, Windows]
 tags: [windows, privilege-escalation, defender, lpe, kernel, race-condition, exploit-dev, cpp]
+image: /assets/img/posts/covers/rogueplanet.png
 ---
 
 ## Description

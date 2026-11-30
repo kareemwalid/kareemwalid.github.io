@@ -3,6 +3,7 @@ title: "OSCP-HTB Machines"
 date: 1337-01-03 00:00:00 
 categories: [OSCP,Hack The Box,Notes]
 tags: [HTB,CTFs,OSCP]
+image: /assets/img/posts/covers/oscp-htb-machines.png
 ---
 # Kareem's List
 ![alt text](../image-1.png)

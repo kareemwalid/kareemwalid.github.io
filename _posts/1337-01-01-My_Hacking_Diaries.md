@@ -3,6 +3,7 @@ title: "My Hacking Diaries"
 date: 1337-01-01 00:00:00 
 categories: [Hack The Box,Notes]
 tags: [HTB,CTFs,Notes]
+image: /assets/img/posts/covers/my-hacking-diaries.jpg
 ---
 ## Init 0x01
 ![](../whoami.png)
