@@ -21,7 +21,8 @@ layout: default
   <div class="posts-grid">
     {% for post in site.posts limit: 6 %}
     {% assign ci = forloop.index0 | modulo: 5 | plus: 1 %}
-    <a class="post-card pc-{{ ci }}" href="{{ post.url | relative_url }}">
+    <article class="post-card pc-{{ ci }}">
+      <a class="stretched" href="{{ post.url | relative_url }}">{{ post.title }}</a>
       {% if post.image %}
       <div class="post-cover" style="background-image:url('{{ post.image | relative_url }}')"></div>
       {% endif %}
@@ -50,7 +51,7 @@ layout: default
           </span>
         </div>
       </div>
-    </a>
+    </article>
     {% endfor %}
   </div>
 
