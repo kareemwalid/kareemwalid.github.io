@@ -587,6 +587,7 @@ h1.section-title{font-size:clamp(48px, 7vw, 72px); padding:4px 20px 8px}
 .prose a:hover{color:var(--accent-2); border-color:var(--accent-2)}
 .prose strong{color:var(--text-0); font-weight:700}
 .prose em{color:var(--text-1)}
+/* --- inline <code>  --- */
 .prose code{
   font:500 .88em/1 var(--f-mono);
   background:var(--bg-3);
@@ -595,19 +596,130 @@ h1.section-title{font-size:clamp(48px, 7vw, 72px); padding:4px 20px 8px}
   border-radius:4px;
   border:1px solid var(--border);
 }
-.prose pre{
+
+/* --- code blocks: single bordered box, no nested frames ---
+   Rouge wraps as: div.language-X.highlighter-rouge > div.highlight > pre.highlight > code > table.rouge-table > tr > td.rouge-gutter | td.rouge-code > pre */
+.prose .highlighter-rouge,
+.prose div.highlight,
+.prose figure.highlight{
   background:var(--bg-2);
   border:1px solid var(--border);
   border-radius:var(--radius-s);
-  padding:18px 22px;
+  margin:1.4em 0;
+  overflow:hidden;
+}
+/* only the outermost one gets the chrome; strip it from nested ones */
+.prose .highlighter-rouge .highlight,
+.prose .highlighter-rouge div.highlight,
+.prose .highlighter-rouge figure.highlight{
+  background:transparent; border:none; border-radius:0; margin:0;
+}
+/* every inner <pre> is just a vehicle for text — no box of its own */
+.prose .highlighter-rouge pre,
+.prose div.highlight pre,
+.prose figure.highlight pre{
+  background:transparent !important;
+  border:none !important;
+  border-radius:0 !important;
+  padding:0; margin:0;
+  font:500 13.5px/1.65 var(--f-mono);
+  color:var(--text-1);
+  overflow:visible;
+  white-space:pre;
+}
+/* standalone fenced block without rouge (no highlighter) */
+.prose > pre{
+  background:var(--bg-2);
+  border:1px solid var(--border);
+  border-radius:var(--radius-s);
+  padding:16px 20px;
   overflow-x:auto;
   margin:1.4em 0;
-  font:500 14px/1.6 var(--f-mono);
+  font:500 13.5px/1.65 var(--f-mono);
+  color:var(--text-1);
 }
 .prose pre code{
   background:transparent; border:none; padding:0;
-  color:var(--text-1); font-size:14px;
+  color:inherit; font-size:inherit;
 }
+
+/* rouge syntax table: line numbers + code side by side */
+.prose .rouge-table{
+  border-collapse:collapse;
+  width:100%; margin:0;
+  font-size:13.5px; font-family:var(--f-mono);
+  display:block; overflow-x:auto;
+}
+.prose .rouge-table tbody,
+.prose .rouge-table tr{display:table; width:100%; table-layout:auto}
+.prose .rouge-table td{
+  border:none; padding:14px 0;
+  vertical-align:top;
+}
+.prose .rouge-table td.rouge-gutter{
+  width:1%; white-space:nowrap;
+  padding-left:14px; padding-right:14px;
+  color:var(--text-3);
+  background:rgba(255,255,255,.015);
+  border-right:1px solid var(--border);
+  user-select:none; text-align:right;
+}
+.prose .rouge-table td.rouge-gutter pre{color:var(--text-3)}
+.prose .rouge-table td.rouge-code{
+  padding-left:18px; padding-right:18px;
+  width:auto;
+}
+.prose .rouge-table td.rouge-code pre{white-space:pre}
+
+/* --- rouge (pygments) token colors --- */
+.prose .highlight .c,
+.prose .highlight .c1,
+.prose .highlight .cm,
+.prose .highlight .cs,
+.prose .highlight .cp{color:#6a737d; font-style:italic}            /* comments */
+.prose .highlight .k,
+.prose .highlight .kd,
+.prose .highlight .kn,
+.prose .highlight .kr,
+.prose .highlight .kt,
+.prose .highlight .kc{color:#ff8ba7}                                 /* keywords */
+.prose .highlight .nb,
+.prose .highlight .nc,
+.prose .highlight .nn,
+.prose .highlight .nf{color:#9ecbff}                                 /* names/functions */
+.prose .highlight .nt{color:#ff8ba7}                                 /* tags */
+.prose .highlight .na{color:#9ecbff}                                 /* attributes */
+.prose .highlight .s,
+.prose .highlight .s1,
+.prose .highlight .s2,
+.prose .highlight .sb,
+.prose .highlight .sc,
+.prose .highlight .sd,
+.prose .highlight .sh,
+.prose .highlight .si,
+.prose .highlight .sx,
+.prose .highlight .sr{color:#a5d6ff}                                 /* strings */
+.prose .highlight .se{color:#ffab70}                                 /* string escape */
+.prose .highlight .m,
+.prose .highlight .mb,
+.prose .highlight .mf,
+.prose .highlight .mh,
+.prose .highlight .mi,
+.prose .highlight .mo,
+.prose .highlight .il{color:#ffab70}                                 /* numbers */
+.prose .highlight .o,
+.prose .highlight .ow{color:#ff8ba7}                                 /* operators */
+.prose .highlight .p{color:var(--text-2)}                            /* punctuation */
+.prose .highlight .n{color:var(--text-1)}                            /* plain names */
+.prose .highlight .err{color:var(--danger); background:transparent}
+.prose .highlight .bp{color:#79c0ff}                                 /* builtin pseudo */
+.prose .highlight .gh,
+.prose .highlight .gu{color:#79c0ff; font-weight:600}                /* headings in diff */
+.prose .highlight .gd{color:#ffa198; background:rgba(248,81,73,.1)}  /* diff deleted */
+.prose .highlight .gi{color:#7ee787; background:rgba(46,160,67,.1)}  /* diff inserted */
+.prose .highlight .ge{font-style:italic}
+.prose .highlight .gs{font-weight:bold}
+.prose .highlight .gl{color:var(--text-3)}
 .prose blockquote{
   border-left:3px solid var(--accent);
   padding:.4em 0 .4em 20px;
