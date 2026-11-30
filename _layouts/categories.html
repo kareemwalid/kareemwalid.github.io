@@ -1,19 +1,19 @@
 ---
 layout: default
 ---
-<div class="section-header">
-  <span class="section-prefix">// </span>
-  <h1 class="section-title">categories</h1>
-  <p class="section-sub">Every category across the catalogue, with entry counts.</p>
-</div>
+<section class="container page-section">
+  <div class="section-header">
+    <h1 class="section-title">Categories</h1>
+    <p class="section-sub">Every category across the catalogue, with entry counts.</p>
+  </div>
 
-<div class="chip-grid">
-  {% assign cats = site.categories | sort %}
-  {% for c in cats %}
-  {% assign cs = c[0] | slugify %}
-  <a href="{{ cs | prepend: '/categories/' | append: '/' | relative_url }}">
-    <span>{{ c[0] | downcase }}</span>
-    <span class="count">{{ c[1].size }}</span>
-  </a>
-  {% endfor %}
-</div>
+  <div class="tag-cloud">
+    {% assign cats = site.categories | sort %}
+    {% for c in cats %}
+    <a class="tag-pill" href="{{ c[0] | slugify | prepend: '/categories/' | append: '/' | relative_url }}">
+      {{ c[0] | downcase }}
+      <span class="count">{{ c[1].size }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>

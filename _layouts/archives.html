@@ -1,57 +1,49 @@
 ---
 layout: default
 ---
-<div class="section-header">
-  <span class="section-prefix">// </span>
-  <h1 class="section-title">Timeline Archive</h1>
-  <p class="section-sub">Chronological log of writeups and research across the catalogue.</p>
-</div>
+<section class="container page-section">
+  <div class="section-header">
+    <h1 class="section-title">Archive</h1>
+    <p class="section-sub">Chronological record of every writeup, research note, and dossier.</p>
+  </div>
 
-<div class="archive-timeline">
-  {% assign current_year = '' %}
-  {% for post in site.posts %}
-    {% assign year = post.date | date: '%Y' %}
-    {% if year != current_year %}
-      {% unless forloop.first %}
+  <div class="archive-timeline">
+    {% assign current_year = '' %}
+    {% for post in site.posts %}
+      {% assign year = post.date | date: '%Y' %}
+      {% if year != current_year %}
+        {% unless forloop.first %}
+          </div>
         </div>
-      </div>
-      {% endunless %}
-      <div class="timeline-year-group">
-        <div class="timeline-year-badge"><span class="pre">// </span>{{ year }}</div>
-        <div class="timeline-items">
-      {% assign current_year = year %}
-    {% endif %}
-    <article class="writeup-card">
-      <div class="writeup-card-top">
-        <div class="writeup-card-title-group">
-          {% if post.categories.size > 0 %}
-          <span class="chip chip-purple">{{ post.categories | first | upcase }}</span>
-          {% else %}
-          <span class="chip chip-green">WRITEUP</span>
-          {% endif %}
-          <a href="{{ post.url | relative_url }}" class="writeup-item-title">{{ post.title }}</a>
-        </div>
-        <span class="writeup-readtime" style="color:var(--text-3)">{{ post.date | date: '%Y-%m-%d' }}</span>
-      </div>
-      {% if post.excerpt %}
-      <p class="writeup-summary">{{ post.excerpt | strip_html | truncate: 200 }}</p>
+        {% endunless %}
+        <div class="timeline-year-group">
+          <div class="timeline-year-badge">{{ year }}</div>
+          <div class="timeline-items">
+        {% assign current_year = year %}
       {% endif %}
-      <div class="writeup-tags">
-        {% for t in post.tags limit: 5 %}
-        {% assign ts = t | slugify %}
-        {% assign ci = forloop.index0 | modulo: 5 %}
-        {% assign tc = 'chip-red' %}
-        {% if ci == 1 %}{% assign tc = 'chip-cyan' %}{% endif %}
-        {% if ci == 2 %}{% assign tc = 'chip-purple' %}{% endif %}
-        {% if ci == 3 %}{% assign tc = 'chip-green' %}{% endif %}
-        {% if ci == 4 %}{% assign tc = 'chip-yellow' %}{% endif %}
-        <a class="chip {{ tc }}" href="{{ ts | prepend: '/tags/' | append: '/' | relative_url }}">{{ t | downcase }}</a>
-        {% endfor %}
-      </div>
-    </article>
-    {% if forloop.last %}
+      <a class="writeup-card" href="{{ post.url | relative_url }}">
+        <div class="writeup-card-top">
+          <div class="writeup-card-title-group">
+            <span class="writeup-item-title">{{ post.title }}</span>
+          </div>
+          <span class="read-article">{{ post.date | date: '%b %-d' }}</span>
         </div>
-      </div>
-    {% endif %}
-  {% endfor %}
-</div>
+        {% if post.excerpt %}
+        <p class="writeup-summary">{{ post.excerpt | strip_html | truncate: 180 }}</p>
+        {% endif %}
+        <div class="writeup-tags">
+          {% if post.categories.size > 0 %}
+          <span class="chip">{{ post.categories | first | downcase }}</span>
+          {% endif %}
+          {% for t in post.tags limit: 4 %}
+          <span class="chip">{{ t | downcase }}</span>
+          {% endfor %}
+        </div>
+      </a>
+      {% if forloop.last %}
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>

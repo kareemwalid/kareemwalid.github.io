@@ -1,11 +1,12 @@
 ---
 layout: default
 ---
-<div class="section-header">
-  <span class="section-prefix">// </span>
-  <h1 class="section-title">{{ page.title | default: page.url | replace: '/','' | capitalize }}</h1>
-</div>
+<section class="container page-section">
+  <div class="section-header" style="text-align:center">
+    <h1 class="section-title">{{ page.title | default: page.url | replace: '/','' | capitalize }}</h1>
+  </div>
 
-<article class="page-card prose">
-  {{ content }}
-</article>
+  <article class="page-card prose">
+    {{ content }}
+  </article>
+</section>

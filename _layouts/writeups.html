@@ -1,58 +1,58 @@
 ---
 layout: default
 ---
-<div class="section-header">
-  <span class="section-prefix">// </span>
-  <h1 class="section-title">Writeups</h1>
-  <p class="section-sub">CTF solutions, research and writeups. Search by title, tag, or category.</p>
-</div>
-
-<div class="search-wrap">
-  <span class="search-icon">⌕</span>
-  <input id="writeupSearch" class="search-input" type="search" placeholder="Search writeups by title, tag, platform...">
-</div>
-
-<div class="writeups-list" id="writeupList">
-  {% for post in site.posts %}
-  {% assign cat_str = post.categories | join: ' ' %}
-  {% assign tag_str = post.tags | join: ' ' %}
-  {% capture search_blob %}{{ post.title }} {{ cat_str }} {{ tag_str }}{% endcapture %}
-  <div class="writeup-item" data-search="{{ search_blob | downcase | xml_escape }}">
-    <span class="writeup-date-tab">{{ post.date | date: '%Y-%m-%d' }}</span>
-    <article class="writeup-card">
-      <div class="writeup-card-top">
-        <div class="writeup-card-title-group">
-          <a href="{{ post.url | relative_url }}" class="writeup-item-title">{{ post.title }}</a>
-          {% if post.categories.size > 0 %}
-          <span class="writeup-platform">{{ post.categories | first }}</span>
-          {% endif %}
-          {% assign w = post.content | number_of_words %}
-          {% assign mins = w | divided_by: 220 | plus: 1 %}
-          <span class="writeup-readtime">{{ mins }} min read</span>
-        </div>
-        <a href="{{ post.url | relative_url }}" class="read-article">Read article</a>
-      </div>
-      {% if post.excerpt %}
-      <p class="writeup-summary">{{ post.excerpt | strip_html | truncate: 220 }}</p>
-      {% endif %}
-      <div class="writeup-tags">
-        {% for t in post.tags limit: 6 %}
-        {% assign ts = t | slugify %}
-        {% assign ci = forloop.index0 | modulo: 5 %}
-        {% assign tc = 'chip-red' %}
-        {% if ci == 1 %}{% assign tc = 'chip-cyan' %}{% endif %}
-        {% if ci == 2 %}{% assign tc = 'chip-purple' %}{% endif %}
-        {% if ci == 3 %}{% assign tc = 'chip-green' %}{% endif %}
-        {% if ci == 4 %}{% assign tc = 'chip-yellow' %}{% endif %}
-        <a class="chip {{ tc }}" href="{{ ts | prepend: '/tags/' | append: '/' | relative_url }}">{{ t | downcase }}</a>
-        {% endfor %}
-      </div>
-    </article>
+<section class="container page-section">
+  <div class="section-header">
+    <h1 class="section-title">Writeups</h1>
+    <p class="section-sub">CTF solutions, lab breakdowns, and research. Search by title, tag, or category.</p>
   </div>
-  {% endfor %}
-</div>
 
-<p id="noResults" class="section-sub" style="display:none; margin-top:2rem; text-align:center">No writeups match that query.</p>
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input id="writeupSearch" class="search-input" type="search" placeholder="Search writeups by title, tag, platform..." autocomplete="off">
+  </div>
+
+  <div class="posts-grid" id="writeupList">
+    {% for post in site.posts %}
+    {% assign cat_str = post.categories | join: ' ' %}
+    {% assign tag_str = post.tags | join: ' ' %}
+    {% capture search_blob %}{{ post.title }} {{ cat_str }} {{ tag_str }}{% endcapture %}
+    {% assign ci = forloop.index0 | modulo: 5 | plus: 1 %}
+    <a class="post-card pc-{{ ci }} writeup-item" href="{{ post.url | relative_url }}" data-search="{{ search_blob | downcase | xml_escape }}">
+      {% if post.image %}
+      <div class="post-cover" style="background-image:url('{{ post.image | relative_url }}')"></div>
+      {% endif %}
+      <div class="post-card-body">
+        {% assign w = post.content | number_of_words %}
+        {% assign mins = w | divided_by: 220 | plus: 1 %}
+        <div class="post-meta-top">
+          <span class="read">{{ mins }} min read</span>
+          <span class="dot">·</span>
+          <span>{{ post.date | date: '%b %-d, %Y' }}</span>
+        </div>
+        <h2 class="post-title">{{ post.title }}</h2>
+        {% if post.excerpt %}
+        <p class="post-excerpt">{{ post.excerpt | strip_html | truncate: 150 }}</p>
+        {% endif %}
+        <div class="post-byline">
+          <span class="avatar">K</span>
+          <span class="by"><b>Kareem</b> in</span>
+          <span class="tag-list">
+            {% for c in post.categories limit: 2 %}
+            <span>{{ c | downcase }}</span>
+            {% endfor %}
+            {% for t in post.tags limit: 3 %}
+            <span>{{ t | downcase }}</span>
+            {% endfor %}
+          </span>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  <p id="noResults" class="section-sub" style="display:none; margin-top:2rem; text-align:center">No writeups match that query.</p>
+</section>
 
 <script>
   (() => {

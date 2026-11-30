@@ -1,70 +1,79 @@
 ---
 layout: default
 ---
-<div class="writeup-back-wrap">
-  <a class="btn btn-ghost" href="{{ '/archives/' | relative_url }}">← Back to Archive</a>
-</div>
-
-<header>
-  <div class="writeup-head-top">
-    <div class="left">
-      <span class="date-tab">▮ {{ page.date | date: '%Y-%m-%d' }}</span>
-    </div>
-    <div class="right">
-      {% if page.categories.size > 0 %}
-      <span class="writeup-platform">{{ page.categories | first }}</span>
-      {% endif %}
-      {% assign words = content | number_of_words %}
-      {% assign mins = words | divided_by: 220 | plus: 1 %}
-      <span class="writeup-readtime">{{ mins }} min read</span>
-    </div>
+<section class="container">
+  <div class="writeup-back-wrap">
+    <a class="btn btn-ghost" href="{{ '/writeups/' | relative_url }}">&larr; All writeups</a>
   </div>
 
-  <h1 class="writeup-head-h1">{{ page.title }}</h1>
-
-  <dl class="writeup-meta-card">
-    <dt>Date</dt><dd>{{ page.date | date: '%B %-d, %Y' }}</dd>
-    {% if page.categories.size > 0 %}
-    <dt>Category</dt><dd>{% for c in page.categories %}{{ c }}{% unless forloop.last %} · {% endunless %}{% endfor %}</dd>
-    {% endif %}
-    <dt>Author</dt><dd>Kareem Walid</dd>
-    <dt>Words</dt><dd>~{{ words }} ({{ mins }} min)</dd>
-    {% if page.tags.size > 0 %}
-    <dt>Tags</dt><dd>{% for t in page.tags %}{% assign ts = t | slugify %}{% assign ci = forloop.index0 | modulo: 5 %}{% assign tc = 'chip-red' %}{% if ci == 1 %}{% assign tc = 'chip-cyan' %}{% endif %}{% if ci == 2 %}{% assign tc = 'chip-purple' %}{% endif %}{% if ci == 3 %}{% assign tc = 'chip-green' %}{% endif %}{% if ci == 4 %}{% assign tc = 'chip-yellow' %}{% endif %}<a class="chip {{ tc }}" href="{{ ts | prepend: '/tags/' | append: '/' | relative_url }}">{{ t | downcase }}</a> {% endfor %}</dd>
-    {% endif %}
-  </dl>
-</header>
-
-<div class="writeup-layout">
-  <article class="main prose">
-    {% assign body = content %}
-    {% assign body = body | replace: 'src="../pics/', 'src="/pics/' %}
-    {% assign body = body | replace: 'src="../', 'src="/' %}
-    {% assign body = body | replace: 'src="./', 'src="/' %}
-    {% assign body = body | replace: 'href="../pics/', 'href="/pics/' %}
-    {% assign body = body | replace: 'href="../', 'href="/' %}
-    {{ body }}
-  </article>
-
-  <aside class="toc">
-    <h4>outline</h4>
-    <ol id="toc"></ol>
-
-    <div class="nav-navigate">
-      {% if page.previous %}
-      <span class="lbl">← previous</span>
-      <a href="{{ page.previous.url | relative_url }}">{{ page.previous.title | truncate: 50 }}</a>
-      {% endif %}
-      {% if page.next %}
-      <span class="lbl" style="margin-top:4px">next →</span>
-      <a href="{{ page.next.url | relative_url }}">{{ page.next.title | truncate: 50 }}</a>
-      {% endif %}
-      {% unless page.previous or page.next %}
-      <span class="lbl">- end of record -</span>
-      {% endunless %}
+  <header style="max-width:900px">
+    <div class="writeup-head-top">
+      <div class="left">
+        {% assign words = content | number_of_words %}
+        {% assign mins = words | divided_by: 220 | plus: 1 %}
+        <span class="read-article">{{ mins }} min read</span>
+        <span class="dot">·</span>
+        <span class="date-tab">{{ page.date | date: '%b %-d, %Y' }}</span>
+      </div>
+      <div class="right">
+        {% if page.categories.size > 0 %}
+        <span class="writeup-platform">{{ page.categories | first }}</span>
+        {% endif %}
+      </div>
     </div>
-  </aside>
-</div>
+
+    <h1 class="writeup-head-h1">{{ page.title }}</h1>
+
+    <dl class="writeup-meta-card">
+      <dt>Date</dt><dd>{{ page.date | date: '%B %-d, %Y' }}</dd>
+      {% if page.categories.size > 0 %}
+      <dt>Category</dt><dd>{% for c in page.categories %}{{ c }}{% unless forloop.last %} · {% endunless %}{% endfor %}</dd>
+      {% endif %}
+      <dt>Author</dt><dd>Kareem Walid</dd>
+      <dt>Words</dt><dd>~{{ words }} ({{ mins }} min)</dd>
+      {% if page.tags.size > 0 %}
+      <dt>Tags</dt>
+      <dd>
+        {% for t in page.tags %}
+        {% assign ts = t | slugify %}
+        <a class="chip" href="{{ ts | prepend: '/tags/' | append: '/' | relative_url }}">{{ t | downcase }}</a>
+        {% endfor %}
+      </dd>
+      {% endif %}
+    </dl>
+  </header>
+
+  <div class="writeup-layout">
+    <article class="main prose">
+      {% assign body = content %}
+      {% assign body = body | replace: 'src="../pics/', 'src="/pics/' %}
+      {% assign body = body | replace: 'src="../', 'src="/' %}
+      {% assign body = body | replace: 'src="./', 'src="/' %}
+      {% assign body = body | replace: 'href="../pics/', 'href="/pics/' %}
+      {% assign body = body | replace: 'href="../', 'href="/' %}
+      {{ body }}
+    </article>
+
+    <aside class="toc">
+      <h4>outline</h4>
+      <ol id="toc"></ol>
+
+      <div class="nav-navigate">
+        {% if page.previous %}
+        <span class="lbl">&larr; previous</span>
+        <a href="{{ page.previous.url | relative_url }}">{{ page.previous.title | truncate: 50 }}</a>
+        {% endif %}
+        {% if page.next %}
+        <span class="lbl" style="margin-top:10px">next &rarr;</span>
+        <a href="{{ page.next.url | relative_url }}">{{ page.next.title | truncate: 50 }}</a>
+        {% endif %}
+        {% unless page.previous or page.next %}
+        <span class="lbl">end of record</span>
+        {% endunless %}
+      </div>
+    </aside>
+  </div>
+</section>
 
 <script>
   // fix bare image srcs
@@ -88,7 +97,7 @@ layout: default
       const a = document.createElement('a');
       a.textContent = h.textContent.trim();
       a.href = '#' + h.id;
-      if (h.tagName === 'H3') a.style.paddingLeft = '20px';
+      if (h.tagName === 'H3') a.style.paddingLeft = '18px';
       li.appendChild(a);
       toc.appendChild(li);
     });

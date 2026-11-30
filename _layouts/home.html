@@ -1,134 +1,98 @@
 ---
 layout: default
 ---
-<section class="hero" id="section-about">
-  <aside class="hero-terminal">
-    <div class="terminal-bar">
-      <span class="dot dot-red"></span>
-      <span class="dot dot-yellow"></span>
-      <span class="dot dot-green"></span>
-      <span class="terminal-title">kareem@kali:~  (interactive shell)</span>
-    </div>
-    <div class="terminal-body">
-      <div class="term-line"><span class="term-prompt">$</span> <span class="term-cmd">whoami</span></div>
-      <div class="term-output accent">kareem - Offensive Security Engineer</div>
-
-      <div class="term-line"><span class="term-prompt">$</span> <span class="term-cmd">cat focus.txt</span></div>
-      <div class="term-output">
-        Windows internals &middot; Exploit development<br>
-        Red team ops &middot; Malware reversing<br>
-        Threat hunting &middot; CTF
-      </div>
-
-      <div class="term-line"><span class="term-prompt">$</span> <span class="term-cmd">ls writeups/</span></div>
-      <div class="term-output">{{ site.posts.size }} entries · last: {{ site.posts.first.date | date: '%Y-%m-%d' }}</div>
-
-      <div class="term-line"><span class="term-prompt">$</span> <span class="typing-cursor">▮</span></div>
-    </div>
-  </aside>
-
-  <div class="hero-content">
-    <span class="hero-badge">Offensive Security Engineer</span>
-    <h1 class="hero-name">Kareem Walid</h1>
-    <p class="hero-tagline">Breaking systems. Writing it down. Keeping it honest.</p>
-    <p class="hero-bio">
-      I'm a Cairo-based security engineer focused on Windows internals, red team
-      operations, malware reversing, and the long nights between a theory and a
-      working lab. This site is the record - writeups, dossiers, and tooling,
-      assembled slowly and cited plainly.
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">Offensive Security &amp; Research</span>
+    <h1 class="hero-title">Kareem<span class="amp"> . </span>Walid</h1>
+    <p class="hero-sub">
+      Breaking systems, writing it down, keeping it honest.
+      Writeups and research on Windows internals, red team ops,
+      exploit dev, and the long nights in between.
     </p>
-
-    <div class="hero-cta-btns">
-      <a class="btn btn-primary" href="{{ '/archives/' | relative_url }}">
-        <span>Explore Archive</span>
-      </a>
-      {% if site.posts.size > 0 %}
-      <a class="btn btn-outline" href="{{ site.posts.first.url | relative_url }}">
-        <span>Read latest writeup</span>
-      </a>
-      {% endif %}
-    </div>
-
-    <div class="skills-grid">
-      <div>
-        <div class="skill-group-title">Specialties</div>
-        <div class="skill-tags">
-          <span class="chip chip-red">Windows Internals</span>
-          <span class="chip chip-red">Exploit Dev</span>
-          <span class="chip chip-red">Red Teaming</span>
-          <span class="chip chip-red">Malware Reversing</span>
-        </div>
-      </div>
-      <div>
-        <div class="skill-group-title">Toolchain</div>
-        <div class="skill-tags">
-          <span class="chip chip-cyan">IDA Pro</span>
-          <span class="chip chip-cyan">x64dbg</span>
-          <span class="chip chip-cyan">WinDbg</span>
-          <span class="chip chip-cyan">Ghidra</span>
-          <span class="chip chip-cyan">Burp</span>
-        </div>
-      </div>
-      <div>
-        <div class="skill-group-title">Platforms &amp; Certs</div>
-        <div class="skill-tags">
-          <span class="chip chip-purple">HackTheBox</span>
-          <span class="chip chip-purple">OSCP in progress</span>
-          <span class="chip chip-green">CTF regular</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="social-links">
-      <a class="social-link" href="https://github.com/kareemwalid">GitHub</a>
-      <a class="social-link" href="https://twitter.com/kareemwalid17">Twitter / X</a>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="{{ '/writeups/' | relative_url }}">Explore writeups</a>
+      <a class="btn btn-outline" href="{{ '/about/' | relative_url }}">About me</a>
     </div>
   </div>
 </section>
 
-<section class="latest-strip">
-  <div class="section-header">
-    <div>
-      <span class="section-prefix">// </span>
-      <span class="section-title">latest writeups</span>
-    </div>
-    <a class="btn btn-ghost" href="{{ '/archives/' | relative_url }}">All → archive</a>
+<section class="container">
+  <div class="posts-grid">
+    {% for post in site.posts limit: 6 %}
+    {% assign ci = forloop.index0 | modulo: 5 | plus: 1 %}
+    <a class="post-card pc-{{ ci }}" href="{{ post.url | relative_url }}">
+      {% if post.image %}
+      <div class="post-cover" style="background-image:url('{{ post.image | relative_url }}')"></div>
+      {% endif %}
+      <div class="post-card-body">
+        {% assign words = post.content | number_of_words %}
+        {% assign mins = words | divided_by: 220 | plus: 1 %}
+        <div class="post-meta-top">
+          <span class="read">{{ mins }} min read</span>
+          <span class="dot">·</span>
+          <span>{{ post.date | date: '%b %-d, %Y' }}</span>
+        </div>
+        <h2 class="post-title">{{ post.title }}</h2>
+        {% if post.excerpt %}
+        <p class="post-excerpt">{{ post.excerpt | strip_html | truncate: 150 }}</p>
+        {% endif %}
+        <div class="post-byline">
+          <span class="avatar">K</span>
+          <span class="by"><b>Kareem</b> in</span>
+          <span class="tag-list">
+            {% for c in post.categories limit: 2 %}
+            <a href="{{ c | slugify | prepend: '/categories/' | append: '/' | relative_url }}">{{ c | downcase }}</a>
+            {% endfor %}
+            {% for t in post.tags limit: 3 %}
+            <a href="{{ t | slugify | prepend: '/tags/' | append: '/' | relative_url }}">{{ t | downcase }}</a>
+            {% endfor %}
+          </span>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
   </div>
 
-  <div class="writeups-list">
-    {% for post in site.posts limit: 5 %}
-    <div class="writeup-item">
-      <span class="writeup-date-tab">▮ {{ post.date | date: '%Y-%m-%d' }}</span>
-      <article class="writeup-card">
-        <div class="writeup-card-top">
-          <div class="writeup-card-title-group">
-            <a href="{{ post.url | relative_url }}" class="writeup-item-title">{{ post.title }}</a>
-            {% if post.categories.size > 0 %}
-            <span class="writeup-platform">{{ post.categories | first }}</span>
-            {% endif %}
-            {% assign w = post.content | number_of_words %}
-            {% assign mins = w | divided_by: 220 | plus: 1 %}
-            <span class="writeup-readtime">{{ mins }} min read</span>
-          </div>
-          <a href="{{ post.url | relative_url }}" class="read-article">Read article</a>
-        </div>
-        {% if post.excerpt %}
-        <p class="writeup-summary">{{ post.excerpt | strip_html | truncate: 220 }}</p>
-        {% endif %}
-        <div class="writeup-tags">
-          {% for t in post.tags limit: 5 %}
-          {% assign ts = t | slugify %}
-          {% assign ci = forloop.index0 | modulo: 5 %}
-          {% assign tc = 'chip-red' %}
-          {% if ci == 1 %}{% assign tc = 'chip-cyan' %}{% endif %}
-          {% if ci == 2 %}{% assign tc = 'chip-purple' %}{% endif %}
-          {% if ci == 3 %}{% assign tc = 'chip-green' %}{% endif %}
-          {% if ci == 4 %}{% assign tc = 'chip-yellow' %}{% endif %}
-          <a class="chip {{ tc }}" href="{{ ts | prepend: '/tags/' | append: '/' | relative_url }}">{{ t | downcase }}</a>
-          {% endfor %}
-        </div>
-      </article>
+  {% if site.posts.size > 6 %}
+  <div style="text-align:center; margin:50px 0 10px">
+    <a class="btn btn-outline" href="{{ '/writeups/' | relative_url }}">Load more writeups</a>
+  </div>
+  {% endif %}
+</section>
+
+<section class="container home-bottom">
+  <div>
+    <div class="section-header">
+      <h2 class="section-title">Latest Posts</h2>
     </div>
-    {% endfor %}
+    <div class="mini-posts">
+      {% for post in site.posts limit: 4 %}
+      <a class="mini-post" href="{{ post.url | relative_url }}">
+        <div class="thumb"></div>
+        <div>
+          {% assign words = post.content | number_of_words %}
+          {% assign mins = words | divided_by: 220 | plus: 1 %}
+          <div class="meta"><span class="read">{{ mins }} min read</span><span>{{ post.date | date: '%b %-d, %Y' }}</span></div>
+          <div class="t">{{ post.title | truncate: 70 }}</div>
+          <div class="by"><span class="avatar"></span><span>Kareem</span></div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div>
+    <div class="section-header">
+      <h2 class="section-title">Explore Tags</h2>
+    </div>
+    <div class="tag-cloud">
+      {% assign all_tags = site.tags | sort %}
+      {% for t in all_tags %}
+      <a class="tag-pill" href="{{ t[0] | slugify | prepend: '/tags/' | append: '/' | relative_url }}">
+        {{ t[0] | downcase }}
+      </a>
+      {% endfor %}
+    </div>
   </div>
 </section>

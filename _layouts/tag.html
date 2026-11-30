@@ -1,39 +1,39 @@
 ---
 layout: default
 ---
-<div class="section-header">
-  <span class="section-prefix">// tag · </span>
-  <h1 class="section-title">{{ page.title | downcase }}</h1>
-  <p class="section-sub">{{ page.posts.size }} {% if page.posts.size == 1 %}entry filed{% else %}entries filed{% endif %} under this tag.</p>
-</div>
-
-<div class="writeups-list">
-  {% for post in page.posts %}
-  <div class="writeup-item">
-    <span class="writeup-date-tab">▮ {{ post.date | date: '%Y-%m-%d' }}</span>
-    <article class="writeup-card">
-      <div class="writeup-card-top">
-        <div class="writeup-card-title-group">
-          <a href="{{ post.url | relative_url }}" class="writeup-item-title">{{ post.title }}</a>
-          {% if post.categories.size > 0 %}
-          <span class="writeup-platform">{{ post.categories | first }}</span>
-          {% endif %}
-        </div>
-        <a href="{{ post.url | relative_url }}" class="read-article">Read</a>
-      </div>
-      <div class="writeup-tags">
-        {% for t in post.tags limit: 5 %}
-        {% assign ts = t | slugify %}
-        {% assign ci = forloop.index0 | modulo: 5 %}
-        {% assign tc = 'chip-red' %}
-        {% if ci == 1 %}{% assign tc = 'chip-cyan' %}{% endif %}
-        {% if ci == 2 %}{% assign tc = 'chip-purple' %}{% endif %}
-        {% if ci == 3 %}{% assign tc = 'chip-green' %}{% endif %}
-        {% if ci == 4 %}{% assign tc = 'chip-yellow' %}{% endif %}
-        <a class="chip {{ tc }}" href="{{ ts | prepend: '/tags/' | append: '/' | relative_url }}">{{ t | downcase }}</a>
-        {% endfor %}
-      </div>
-    </article>
+<section class="container page-section">
+  <div class="section-header">
+    <h1 class="section-title">#{{ page.title | downcase }}</h1>
+    <p class="section-sub">{{ page.posts.size }} {% if page.posts.size == 1 %}entry filed{% else %}entries filed{% endif %} under this tag.</p>
   </div>
-  {% endfor %}
-</div>
+
+  <div class="posts-grid">
+    {% for post in page.posts %}
+    {% assign ci = forloop.index0 | modulo: 5 | plus: 1 %}
+    <a class="post-card pc-{{ ci }}" href="{{ post.url | relative_url }}">
+      <div class="post-card-body">
+        {% assign w = post.content | number_of_words %}
+        {% assign mins = w | divided_by: 220 | plus: 1 %}
+        <div class="post-meta-top">
+          <span class="read">{{ mins }} min read</span>
+          <span class="dot">·</span>
+          <span>{{ post.date | date: '%b %-d, %Y' }}</span>
+        </div>
+        <h2 class="post-title">{{ post.title }}</h2>
+        {% if post.excerpt %}
+        <p class="post-excerpt">{{ post.excerpt | strip_html | truncate: 150 }}</p>
+        {% endif %}
+        <div class="post-byline">
+          <span class="avatar">K</span>
+          <span class="by"><b>Kareem</b> in</span>
+          <span class="tag-list">
+            {% for t in post.tags limit: 4 %}
+            <span>{{ t | downcase }}</span>
+            {% endfor %}
+          </span>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
