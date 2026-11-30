@@ -25,3 +25,7 @@ package-lock.json
 # Misc
 _sass/vendors
 assets/js/dist
+
+# Editor UI - kept local only, never committed
+/editor/
+/tools/editor.html
