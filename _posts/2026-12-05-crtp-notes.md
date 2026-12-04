@@ -1,0 +1,8 @@
+---
+title: "CRTP Notes"
+date: 2026-12-05
+image: /assets/img/posts/covers/post.png
+---
+Hello guys! 
+Here, I'm going to write down notes from studying the CRTP course.
+Below, you will also find notes about the exam.
