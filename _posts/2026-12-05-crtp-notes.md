@@ -1,6 +1,8 @@
 ---
 title: "CRTP Notes"
 date: 2026-12-05
+categories: [Active Directory, Notes]
+tags: [windows]
 image: /assets/img/posts/covers/post.png
 ---
 Hello guys! 
